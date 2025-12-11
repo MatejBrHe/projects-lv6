@@ -1,0 +1,31 @@
+extends layout
+
+block content
+  h1 Your Projects
+
+  a(href="/projects/new") New Project
+
+  if projects.length === 0
+    p No projects.
+  else
+    ul
+      each project in projects
+        li
+          h3 #{project.name}
+          p #{project.description}
+          p Price: #{project.price}
+          p Done Jobs: #{project.done_jobs}
+          p Start: #{project.start_date}
+          p End: #{project.end_date}
+
+          if project.assignedUsers && project.assignedUsers.length > 0
+            p Assigned Users:
+              ul
+                each u in project.assignedUsers
+                  li #{u.username}
+
+          if project.owner == userId
+            a(href='/projects/' + project.id + '/edit') Edit
+            form(action='/projects/' + project.id + '/delete' method="POST")
+              button(type="submit") Delete
+

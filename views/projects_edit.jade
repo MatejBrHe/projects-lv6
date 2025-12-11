@@ -1,0 +1,40 @@
+extends layout
+
+block content
+  h1 Edit Project: #{project.name}
+
+  form(action='/projects/' + project.id + '/edit' method="POST")
+    div
+      label Name:
+      input(type="text" name="name" value=project.name required)
+    div
+      label Description:
+      textarea(name="description") #{project.description}
+    div
+      label Price:
+      input(type="number" step="0.01" name="price" value=project.price)
+    div
+      label Done Jobs:
+      textarea(name="done_jobs") #{project.done_jobs}
+    div
+      label Start Date:
+      input(type="date" name="start_date" value=project.start_date)
+    div
+      label End Date:
+      input(type="date" name="end_date" value=project.end_date)
+    div
+      label Assign Users:
+      each user in allUsers
+        div
+          input(
+            type="checkbox"
+            name="assigned_users"
+            value=user.id
+            checked=(assignedUserIds.includes(user.id))
+            disabled=(user.id === project.owner)
+          )
+          | #{user.username}
+
+    div
+      button(type="submit") Save Changes
+

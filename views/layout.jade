@@ -1,0 +1,17 @@
+doctype html
+html
+  head
+    title= title
+    link(rel='stylesheet', href='/stylesheets/style.css')
+  body
+  header
+      nav
+        ul
+          if userId
+            li: a(href="/dashboard") Dashboard
+            li: a(href="/projects") Projects
+            li: a(href="/auth/logout") Logout
+          else
+            li: a(href="/auth/login") Login
+            li: a(href="/auth/register") Register
+    block content

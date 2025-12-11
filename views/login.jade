@@ -1,0 +1,16 @@
+extends layout
+
+block content
+  h1 Login
+  form(action="/auth/login" method="POST")
+    div
+      label Username:
+      input(type="text" name="username" required)
+    div
+      label Password:
+      input(type="password" name="password" required)
+    div
+      button(type="submit") Login
+    div
+      a(href="/auth/register") Create an account
+
